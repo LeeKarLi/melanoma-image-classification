@@ -233,3 +233,7 @@ __marimo__/
 *.pth
 *.ckpt
 *.zip
+
+# Private configuration and generated experiment runs
+/configs/local.json
+/runs/

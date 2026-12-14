@@ -1,54 +1,59 @@
 # Melanoma Image Classification
 
-An academic group project exploring transfer learning for melanoma image classification. This repository documents my contribution through experiments with ResNet18, DenseNet121 and EfficientNet-B0.
+An academic group project exploring transfer learning for melanoma image classification. My contribution covers image preparation, class-imbalance investigation and experiments with ResNet18, DenseNet121 and EfficientNet-B0.
 
-## My contribution
+**Project status:** the experiment workflow has been reorganised and software-checked. Original-data training and final model comparison remain blocked by missing external inputs. No final model winner is claimed.
 
-- Explore image data and class distribution.
-- Prepare training, validation and test inputs.
-- Apply image preprocessing and augmentation.
-- Investigate class imbalance and train image-classification models.
-- Compare evaluation approaches and interpret sensitivity and false-positive trade-offs.
+## Start here
 
-The work forms part of a group project. These notebooks cover the image-model experiments, rather than a completed fusion-model study.
-
-## Repository contents
-
-| Notebook | Architecture |
+| Entry point | Purpose |
 | --- | --- |
-| [ResNet18.ipynb](ResNet18.ipynb) | ResNet18 |
-| [DenseNet121.ipynb](DenseNet121.ipynb) | DenseNet121 |
-| [EfficientNet-B0.ipynb](EfficientNet-B0.ipynb) | EfficientNet-B0 |
+| [Metric audit](docs/METRIC_AUDIT.md) | Exact historical inconsistencies, evidence sources and withdrawn claims |
+| [Data requirements](data/README.md) | Files, schema and provenance still required |
+| [Reproduction guide](docs/REPRODUCIBILITY.md) | Setup, configuration, protocol and run artifacts |
+| [Historical observation ledger](experiments/historical_observations.csv) | Aggregate saved observations, explicitly not reproduced results |
 
-**Tools:** Python, pandas, NumPy, Matplotlib, PyTorch, torchvision, scikit-learn and Google Colab.
+## Recorded experiment notebooks
 
-## Evaluation and current status
+| Architecture | Notebook |
+| --- | --- |
+| ResNet18 | [ResNet18.ipynb](ResNet18.ipynb) |
+| DenseNet121 | [DenseNet121.ipynb](DenseNet121.ipynb) |
+| EfficientNet-B0 | [EfficientNet-B0.ipynb](EfficientNet-B0.ipynb) |
 
-The notebooks explore ROC-AUC, average precision and classification thresholds under class imbalance. They contain exploratory runs and historical commentary that require reconciliation under a consistent experiment and checkpoint-selection process.
+Each notebook follows the same sequence: environment, configuration, input preflight, aggregate class review, training, checkpoint selection, optional test evaluation and interpretation. Shared code lives in [`melanoma/`](melanoma/).
 
-No final model winner is claimed. Narrative metric summaries inside the notebooks are provisional and should not be treated as a verified comparison. A clean rerun with consistent data splits, selection rules and recorded environments is required before publishing final results.
+The original output-cleared notebooks are preserved in [`notebooks/legacy/`](notebooks/legacy/). Their historical narratives are superseded by the metric audit. The new workflow is a fresh protocol, not an exact replay of those experiments.
 
-Saved notebook outputs and Colab provenance metadata have been cleared from the current version to minimise unnecessary exposure of dataset images, patient-level rows and workspace identifiers. Code and analytical commentary are retained. Earlier commits still contain the historical outputs.
+## What changed
 
-## Data and reproduction prerequisites
+- Name `average_precision_score` results **Average Precision (AP)**, avoiding ambiguity with trapezoidal precision-recall area.
+- Select checkpoints by validation AP and report ROC-AUC from the same epoch; retain the earliest exact AP tie.
+- Bind configuration, input fingerprints, epoch history and checkpoint hashes to a unique run ID.
+- Check image/patient separation, identical image bytes across splits, label validity and readable inputs before training.
+- Keep frozen BatchNorm statistics fixed; document this and other differences from the original recipes.
+- Choose the decision threshold using validation data only. Held-out test scoring requires explicit opt-in and produces one aggregate report per run.
 
-The notebooks were written for Google Colab and mount Google Drive. They expect external inputs that are not included here:
+## Reproduce a new run
 
-- `sample_images.zip` within the course-specific Drive workspace.
-- `train_labels.csv`, `val_labels.csv` and `test_labels.csv` within a `splits(FINAL)` directory.
-- Local path adjustments, including an additional nested image directory in the ResNet notebook.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp configs/local.example.json configs/local.json
+# Set your private input paths in configs/local.json.
+python scripts/check_data.py --config configs/local.json
+python -m unittest discover -s tests
+python scripts/validate_notebooks.py
+jupyter lab
+```
 
-The repository does not yet include data-acquisition instructions, split-generation code or a tested dependency lock. Data access and publication rights must be confirmed before reuse. Exact dependency versions should be captured from a successful execution environment, rather than inferred.
+Run a top-level notebook from a fresh kernel using this environment, with the repository root as the working directory. Input images must already be extracted. The workflow does not mount Drive or download project data automatically.
 
-## Next validation steps
+**Missing for real-data runs:** the matching images, `train_labels.csv`, `val_labels.csv`, `test_labels.csv`, dataset source/version/usage terms, and the split-generation policy. To reconcile old results, matching original logs and any retained checkpoint/environment artifacts are also needed. See the [full checklist](data/README.md).
 
-1. Record the dataset source, usage terms, label schema and documented data-access process.
-2. Make input paths configurable and document split generation.
-3. Verify image and patient separation across all splits and models.
-4. Use one documented validation criterion for checkpoint selection and report metrics from that checkpoint.
-5. Reconcile narrative summaries with a clean run and retain aggregate, reproducible results.
-6. Confirm course and group publication permissions before wider promotion.
+## Validation and limits
 
-## Scope
+Implementation checks use generated fixtures and non-pretrained model smoke tests. They check software behaviour, notebook validity and record consistency; they do not establish melanoma performance or reproduce historical results. The recorded reference environment is macOS arm64 / Python 3.14 / CPU; original training and CUDA environments remain unknown.
 
-This is exploratory academic work with no clinical validation. Group attribution and data rights should be preserved when extending or presenting the project.
+The notebooks support academic experimentation with no clinical validation. Group attribution and dataset/course publication rights must be preserved. Generated runs, private labels and raw images are ignored by Git. Historical public commits still contain earlier saved outputs; this refactor does not rewrite history.

@@ -1,0 +1,7 @@
+{
+  "image_root": "data/raw/images",
+  "train_csv": "data/private/splits/train_labels.csv",
+  "validation_csv": "data/private/splits/val_labels.csv",
+  "test_csv": "data/private/splits/test_labels.csv",
+  "run_root": "runs"
+}
