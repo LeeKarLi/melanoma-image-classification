@@ -1,0 +1,13 @@
+{
+  "average_precision": 0.13024702269887667,
+  "checkpoint_sha256": "979f980035019d0dc72de51947692aa2a5d232b11164603002b165b3a9910876",
+  "decision_threshold": 0.44746220111846924,
+  "roc_auc": 0.758899450840465,
+  "rule": "minimise_fpr_at_target_sensitivity_then_highest_threshold",
+  "run_id": "resnet18-head_only-s42-20261214T104224Z",
+  "selected_epoch": 5,
+  "sensitivity": 0.9310344827586207,
+  "source_split": "validation",
+  "specificity": 0.35974130962004847,
+  "target_sensitivity": 0.9
+}

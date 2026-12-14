@@ -1,0 +1,51 @@
+{
+  "archive_hashes": [
+    {
+      "archive": "sample_images-20261214T103326Z-1-001.zip",
+      "bytes": 559574474,
+      "extracted_files": 8904,
+      "sha256": "59150855897afef367d14e87d938d6f706812f2444bf937a1d04db9a07fa4e3d"
+    },
+    {
+      "archive": "splits(FINAL)-20261214T103332Z-1-001.zip",
+      "bytes": 78487,
+      "extracted_files": 3,
+      "sha256": "089a663d473ae7d063d357fe1ee7f2fe52f2eaa25af5fa763086907cb19047d5"
+    }
+  ],
+  "initialization_weights_file": "resnet18-f37072fd.pth",
+  "initialization_weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "real_dataset_identity": "Course-distributed copy; exact upstream source/version unconfirmed.",
+  "source_commit": "039fb32046fb9f295289c43a5eca60959f0a8099",
+  "verification": "Validation ranking metrics recalculated after an independent reload; test scoring not invoked.",
+  "context_available_during_execution": {
+    "additional_evidence": "User-supplied screenshot shows post-split validation code and matching aggregate counts, zero patient/image intersections and zero duplicate image names; generation algorithm and seed not visible.",
+    "publication_and_redistribution_terms": "Not established from the provided archives.",
+    "random_seed": "User believes random seeding was used; value and generation code are not available.",
+    "source": "Lecturer-distributed course copy after an unsuccessful original download attempt; exact dataset identity/source URL remains unconfirmed.",
+    "split_preparation": "Prepared by a teammate with the user participating.",
+    "verification_scope": "Inspect current files; do not infer a seed, original source identity or historical model performance."
+  },
+  "subsequent_split_evidence": {
+    "source": "Lecturer-distributed course copy after an unsuccessful original download attempt; exact dataset identity/source URL remains unconfirmed.",
+    "split_preparation": "Supplied code groups by patient_id, stratifies patient-level max(target), then reserves 20% test and 20% of the remainder for validation. Reconstruction matched all supplied patient and image memberships.",
+    "random_seed": 42,
+    "publication_and_redistribution_terms": "Not established from the provided archives.",
+    "verification_scope": "Inspect current files; do not infer a seed, original source identity or historical model performance.",
+    "additional_evidence": "User-supplied screenshot shows post-split validation code and matching aggregate counts, zero patient/image intersections and zero duplicate image names; generation algorithm and seed not visible.",
+    "seed_evidence": "Both train_test_split calls explicitly set random_state=42; independently checked on reconstructed supplied cohort.",
+    "remaining_cohort_provenance": "Upstream sample_df selection/filtering code is not provided."
+  },
+  "public_source_verification": {
+    "source_commit": "039fb32046fb9f295289c43a5eca60959f0a8099",
+    "public_package_blobs_match_local": {
+      "__init__.py": true,
+      "data.py": true,
+      "tracking.py": true,
+      "training.py": true
+    },
+    "public_source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+    "matches_recorded_run": true
+  },
+  "clarification": "Split-generation code was supplied after model execution. Its membership check matched the same unchanged input files; no model result was altered."
+}

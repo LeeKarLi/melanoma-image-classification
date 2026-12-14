@@ -1,13 +1,15 @@
 # Melanoma Image Classification
 
-An academic group project exploring transfer learning for melanoma image classification. My contribution covers image preparation, class-imbalance investigation and experiments with ResNet18, DenseNet121 and EfficientNet-B0.
+An academic group project exploring transfer learning for melanoma image classification. My contribution covers image preparation, patient/image split validation, class-imbalance investigation and experiments with ResNet18, DenseNet121 and EfficientNet-B0.
 
-**Project status:** the experiment workflow has been reorganised and software-checked. Original-data training and final model comparison remain blocked by missing external inputs. No final model winner is claimed.
+**Project status:** supplied images and splits have passed local integrity checks. One new [ResNet18 validation baseline](experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) has been recorded and checked on checkpoint reload. Historical results remain unreconciled; no final model winner or new test performance is claimed.
 
 ## Start here
 
 | Entry point | Purpose |
 | --- | --- |
+| [Split provenance](docs/SPLIT_PROVENANCE.md) | Patient-level stratified split, seed 42 and exact membership reconstruction |
+| [Supplied-data audit](docs/DATA_AUDIT.md) | Coverage, split integrity, metadata limitations and input hashes |
 | [Metric audit](docs/METRIC_AUDIT.md) | Exact historical inconsistencies, evidence sources and withdrawn claims |
 | [Data requirements](data/README.md) | Files, schema and provenance still required |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | Setup, configuration, protocol and run artifacts |
@@ -50,10 +52,10 @@ jupyter lab
 
 Run a top-level notebook from a fresh kernel using this environment, with the repository root as the working directory. Input images must already be extracted. The workflow does not mount Drive or download project data automatically.
 
-**Missing for real-data runs:** the matching images, `train_labels.csv`, `val_labels.csv`, `test_labels.csv`, dataset source/version/usage terms, and the split-generation policy. To reconcile old results, matching original logs and any retained checkpoint/environment artifacts are also needed. See the [full checklist](data/README.md).
+**Inputs remain external:** the supplied images and three split CSVs are available locally and passed preflight; they are not distributed in this repository. Patient-level split code with seed 42 has been checked against the supplied CSVs. The exact upstream source/version, usage terms and pre-split cohort selection remain unconfirmed. Reconciling old results still requires matching original logs and any retained checkpoint/environment artifacts. See the [data audit](docs/DATA_AUDIT.md) and [full checklist](data/README.md).
 
 ## Validation and limits
 
-Implementation checks use generated fixtures and non-pretrained model smoke tests. They check software behaviour, notebook validity and record consistency; they do not establish melanoma performance or reproduce historical results. The recorded reference environment is macOS arm64 / Python 3.14 / CPU; original training and CUDA environments remain unknown.
+Implementation checks use generated fixtures and non-pretrained model smoke tests. They check software behaviour, notebook validity and record consistency; they do not establish melanoma performance or reproduce historical results. The recorded reference environment is macOS arm64 / Python 3.14 / CPU; original training and CUDA environments remain unknown. The subsequent local validation-only run is documented separately with actual records.
 
 The notebooks support academic experimentation with no clinical validation. Group attribution and dataset/course publication rights must be preserved. Generated runs, private labels and raw images are ignored by Git. Historical public commits still contain earlier saved outputs; this refactor does not rewrite history.

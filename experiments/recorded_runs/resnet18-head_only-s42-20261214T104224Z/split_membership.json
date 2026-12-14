@@ -1,0 +1,48 @@
+{
+  "method": "two-stage patient-level stratified train_test_split",
+  "stratum": "maximum image target within each patient",
+  "random_state_both_stages": 42,
+  "test_fraction_of_patients": 0.2,
+  "validation_fraction_of_remaining_patients": 0.2,
+  "nominal_patient_proportions": {
+    "train": 0.64,
+    "validation": 0.16,
+    "test": 0.2
+  },
+  "software": {
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "comparisons": {
+    "train": {
+      "patients": 337,
+      "positive_patients": 70,
+      "images": 5598,
+      "patient_membership_exact_match": true,
+      "image_membership_exact_match": true,
+      "patient_symmetric_difference": 0
+    },
+    "validation": {
+      "patients": 85,
+      "positive_patients": 18,
+      "images": 1266,
+      "patient_membership_exact_match": true,
+      "image_membership_exact_match": true,
+      "patient_symmetric_difference": 0
+    },
+    "test": {
+      "patients": 106,
+      "positive_patients": 22,
+      "images": 1988,
+      "patient_membership_exact_match": true,
+      "image_membership_exact_match": true,
+      "patient_symmetric_difference": 0
+    }
+  },
+  "all_memberships_match": true,
+  "limitations": [
+    "Reconstructs the cohort from supplied CSVs, not upstream sample_df filtering.",
+    "Does not establish original CSV row order or historical package versions."
+  ],
+  "csv_files_modified": false
+}

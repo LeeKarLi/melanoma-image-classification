@@ -1,5 +1,7 @@
 # Data inputs
 
+A supplied local copy of the images and three CSVs has passed preflight; see the [data audit](../docs/DATA_AUDIT.md). Those private inputs are not included in this repository. Upstream identity/terms and pre-split cohort selection remain unconfirmed. The supplied patient-level split logic and seed 42 have been reconstructed with exact membership agreement; see [split provenance](../docs/SPLIT_PROVENANCE.md).
+
 The repository does not include the original medical images or split CSVs. Its original notebooks referenced external files in Google Drive; those paths do not identify the dataset source, version or usage terms.
 
 ## Required files
@@ -51,7 +53,7 @@ The original repository does not supply the following information. Record it wit
 1. Dataset name, provider, source/version and access instructions.
 2. Usage and redistribution terms for the images and annotations.
 3. Label definitions and any filtering, deduplication or preparation rules.
-4. Split-generation method, grouping policy and identification of the exact split files.
+4. Upstream cohort-selection/filtering code. The patient-level split method and seed are now documented in [split provenance](../docs/SPLIT_PROVENANCE.md); use the exact supplied CSVs for the recorded input version.
 5. File hashes or an equivalent versioned manifest that binds the input files to the run.
 
 No dataset URL, licence, patient count or split count is inferred here. Recreating different split files would define a new experiment rather than recover the original setup.

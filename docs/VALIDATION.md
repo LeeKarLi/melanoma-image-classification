@@ -23,3 +23,7 @@ python scripts/smoke_notebooks.py
 ```
 
 The generated-fixture helper is in `tests/fixtures.py`. Historical observations are separately sourced in [`experiments/historical_observations.csv`](../experiments/historical_observations.csv); they are not test fixtures and remain unreproduced.
+
+## Supplied-data checks and subsequent run
+
+The [data audit](DATA_AUDIT.md) documents the actual local inputs. A new [recorded ResNet18 baseline](../experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) completed five epochs and was independently reloaded for matching validation metrics. These records are separate from the synthetic software checks above. Test scoring was not invoked.

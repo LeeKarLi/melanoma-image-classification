@@ -68,3 +68,7 @@ Cell 31 rounds the checkpoint snapshot to AP 0.290 at epoch 4 and describes the 
 The revised protocol selects the maximum finite validation AP, retains the earliest exact tie, and reports ROC-AUC from the selected epoch. Each new run has a unique directory; checkpoint hashes are bound to the run ID, configuration and data fingerprint. Threshold selection uses validation data only; held-out test evaluation requires explicit opt-in. Frozen BatchNorm modules remain in evaluation mode during training, a documented change from the original whole-model `train()` behavior.
 
 New configuration, checkpoint and metric records belong to **new runs**. They must not be presented as historical reproduction. The original images, split CSVs, data source/licence, publication clearance and complete execution environment remain external requirements. No training or held-out evaluation on the original dataset was performed. Software checks use generated fixtures only.
+
+## Subsequent local baseline
+
+A new [validation-only ResNet18 run](../experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) is recorded on the supplied course data. It uses the shared protocol and its own run identity; it does not resolve the provenance of the historical results above. No new test scoring was performed.

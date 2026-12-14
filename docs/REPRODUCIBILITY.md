@@ -1,8 +1,8 @@
 # Reproducibility
 
-This repository separates the original academic experiments from a new, shared experiment workflow. The workflow improves configuration, data checks and record keeping. It has not yet produced verified results on the original dataset.
+This repository separates the original academic experiments from a new, shared experiment workflow. The workflow improves configuration, data checks and record keeping. A new local [ResNet18 validation baseline](../experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) is now recorded on the supplied course data. It does not reproduce the historical runs or establish independent test performance.
 
-**Still needed for a real-data run:** the matching images (or `sample_images.zip` extracted locally), all three split CSVs, dataset source/version and usage terms, and the split-generation policy. Reconciling an old claim additionally requires the original logs, available checkpoints/evaluation files and original environment records.
+**External inputs:** matching images and three private split CSVs are required but not distributed here. A supplied local copy has passed preflight. The patient-level split procedure and seed 42 are documented in [split provenance](SPLIT_PROVENANCE.md); upstream dataset source/version, usage terms and cohort selection remain unresolved. Reconciling an old claim additionally requires the original logs, available checkpoints/evaluation files and original environment records.
 
 ## What is available
 
@@ -20,11 +20,11 @@ See the [data contract](../data/README.md) for schema and validation details.
 - The original image files, or `sample_images.zip` extracted into a private local directory.
 - `train_labels.csv`, `val_labels.csv` and `test_labels.csv` for the intended experiment.
 - The dataset source, version, usage terms and access instructions.
-- The split-generation method or policy and identification of the exact split files used.
+- The exact split CSV versions. Their supplied generation method and seed are now documented; upstream cohort-selection code is still unavailable.
 
 All three split files must contain `image_name`, `patient_id` and `target`. The common workflow requires complete binary targets, both classes in each split, unique image IDs, no image or patient overlap across splits, and no identical image bytes assigned to different splits. This strengthens the checks in the original ResNet18 and DenseNet121 notebooks.
 
-The repository does not identify a downloadable dataset or supply a split-generation procedure. Supplying data with a similar name does not establish that it matches the historical experiments.
+The repository does not yet identify a downloadable upstream dataset. It now supplies a read-only reconstruction of the provided patient-level split procedure. Supplying data with a similar name does not establish that it matches the historical experiments.
 
 ## Set up a local environment
 
