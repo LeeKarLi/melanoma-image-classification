@@ -13,7 +13,7 @@ An academic group project exploring transfer learning for melanoma image classif
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | Setup, configuration, protocol and run artifacts |
 | [Historical observation ledger](experiments/historical_observations.csv) | Aggregate saved observations, explicitly not reproduced results |
 
-## Recorded experiment notebooks
+## Repository contents
 
 | Architecture | Notebook |
 | --- | --- |
