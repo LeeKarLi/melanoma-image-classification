@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local credentials and restricted analytical inputs
+.env.*
+!.env.example
+*.pem
+*.key
+/data/raw/
+/data/private/
+
+# Local training inputs and model artefacts
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.zip

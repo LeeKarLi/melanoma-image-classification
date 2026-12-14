@@ -1,25 +1,54 @@
-# melanoma-image-classification
-My contribution to an ongoing group project investigating CNN-based melanoma image classification.
+# Melanoma Image Classification
 
-# Project Overview
-This ongoing university group project investigates melanoma classification using convolutional neural networks and medical-image data. The project currently compares image-based classification models and will later evaluate a fusion model.
-This repository documents my individual contribution to the project. The final methodology and results may change after the fusion model has been evaluated.
+An academic group project exploring transfer learning for melanoma image classification. This repository documents my contribution through experiments with ResNet18, DenseNet121 and EfficientNet-B0.
 
-# My Contribution
-My work currently includes:
-- Exploring the image dataset and class distribution
-- Investigating class imbalance
-- Preparing data for training, validation and testing
-- Performing image preprocessing
-- Developing and evaluating three image-classification model architectures
-- Comparing the performance of the three image models
-- Identifying ResNet as the best-performing image-only model so far
+## My contribution
 
-# Current Results
-Three image-classification models have been developed and evaluated. Among these models, ResNet currently provides the strongest performance based on the evaluation results obtained so far.
-The specific evaluation metrics and comparison table will be added after the results have been finalised.
+- Explore image data and class distribution.
+- Prepare training, validation and test inputs.
+- Apply image preprocessing and augmentation.
+- Investigate class imbalance and train image-classification models.
+- Compare evaluation approaches and interpret sensitivity and false-positive trade-offs.
 
-# Current Status
-The image-model comparison has been completed. ResNet is currently the strongest image-only model.
-The project is now waiting for the development and evaluation of the fusion model. The final model selection and conclusions will be determined after comparing the fusion model with the image-only models.
+The work forms part of a group project. These notebooks cover the image-model experiments, rather than a completed fusion-model study.
 
+## Repository contents
+
+| Notebook | Architecture |
+| --- | --- |
+| [ResNet18.ipynb](ResNet18.ipynb) | ResNet18 |
+| [DenseNet121.ipynb](DenseNet121.ipynb) | DenseNet121 |
+| [EfficientNet-B0.ipynb](EfficientNet-B0.ipynb) | EfficientNet-B0 |
+
+**Tools:** Python, pandas, NumPy, Matplotlib, PyTorch, torchvision, scikit-learn and Google Colab.
+
+## Evaluation and current status
+
+The notebooks explore ROC-AUC, average precision and classification thresholds under class imbalance. They contain exploratory runs and historical commentary that require reconciliation under a consistent experiment and checkpoint-selection process.
+
+No final model winner is claimed. Narrative metric summaries inside the notebooks are provisional and should not be treated as a verified comparison. A clean rerun with consistent data splits, selection rules and recorded environments is required before publishing final results.
+
+Saved notebook outputs and Colab provenance metadata have been cleared from the current version to minimise unnecessary exposure of dataset images, patient-level rows and workspace identifiers. Code and analytical commentary are retained. Earlier commits still contain the historical outputs.
+
+## Data and reproduction prerequisites
+
+The notebooks were written for Google Colab and mount Google Drive. They expect external inputs that are not included here:
+
+- `sample_images.zip` within the course-specific Drive workspace.
+- `train_labels.csv`, `val_labels.csv` and `test_labels.csv` within a `splits(FINAL)` directory.
+- Local path adjustments, including an additional nested image directory in the ResNet notebook.
+
+The repository does not yet include data-acquisition instructions, split-generation code or a tested dependency lock. Data access and publication rights must be confirmed before reuse. Exact dependency versions should be captured from a successful execution environment, rather than inferred.
+
+## Next validation steps
+
+1. Record the dataset source, usage terms, label schema and documented data-access process.
+2. Make input paths configurable and document split generation.
+3. Verify image and patient separation across all splits and models.
+4. Use one documented validation criterion for checkpoint selection and report metrics from that checkpoint.
+5. Reconcile narrative summaries with a clean run and retain aggregate, reproducible results.
+6. Confirm course and group publication permissions before wider promotion.
+
+## Scope
+
+This is exploratory academic work with no clinical validation. Group attribution and data rights should be preserved when extending or presenting the project.
