@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha256": "02d979b0975aafe43e641b2accfc9ac350791d026ea6549d41cbcf8d46662530",
+  "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+  "protocol_version": "1.0",
+  "run_id": "efficientnet_b0-head_only-s42-20261214T110645Z",
+  "selected_epoch": 5,
+  "validation_average_precision": 0.12637542291648557,
+  "validation_roc_auc": 0.8339140858026929
+}

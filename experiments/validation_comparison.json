@@ -1,0 +1,123 @@
+{
+  "comparison_type": "single-seed common-recipe validation-only",
+  "primary_metric": "validation_average_precision",
+  "test_scored": false,
+  "selection_conditioned": true,
+  "rows": [
+    {
+      "architecture": "resnet18",
+      "model": "ResNet18",
+      "run_id": "resnet18-head_only-s42-20261214T104224Z",
+      "selected_epoch": 5,
+      "validation_average_precision": 0.13024702269887667,
+      "validation_roc_auc": 0.758899450840465,
+      "decision_threshold": 0.44746220111846924,
+      "sensitivity": 0.9310344827586207,
+      "specificity": 0.35974130962004847,
+      "true_positives": 27,
+      "false_negatives": 2,
+      "true_negatives": 445,
+      "false_positives": 792,
+      "precision": 0.03296703296703297,
+      "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+      "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+      "checkpoint_sha256": "979f980035019d0dc72de51947692aa2a5d232b11164603002b165b3a9910876",
+      "source_commit": "039fb32046fb9f295289c43a5eca60959f0a8099",
+      "test_scored": false
+    },
+    {
+      "architecture": "densenet121",
+      "model": "DenseNet121",
+      "run_id": "densenet121-head_only-s42-20261214T110634Z",
+      "selected_epoch": 5,
+      "validation_average_precision": 0.0725845987645043,
+      "validation_roc_auc": 0.6691383491762608,
+      "decision_threshold": 0.5197173357009888,
+      "sensitivity": 0.9310344827586207,
+      "specificity": 0.29102667744543254,
+      "true_positives": 27,
+      "false_negatives": 2,
+      "true_negatives": 360,
+      "false_positives": 877,
+      "precision": 0.029867256637168143,
+      "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+      "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+      "checkpoint_sha256": "1c5651a43a834e413b2d818650650402f720074ae9e72108cff24966885ffc77",
+      "source_commit": "49aee15cfaa05e7b6e46ad013fc16b6fdbb36ac5",
+      "test_scored": false
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "model": "EfficientNet-B0",
+      "run_id": "efficientnet_b0-head_only-s42-20261214T110645Z",
+      "selected_epoch": 5,
+      "validation_average_precision": 0.12637542291648557,
+      "validation_roc_auc": 0.8339140858026929,
+      "decision_threshold": 0.48851871490478516,
+      "sensitivity": 0.9310344827586207,
+      "specificity": 0.635408245755861,
+      "true_positives": 27,
+      "false_negatives": 2,
+      "true_negatives": 786,
+      "false_positives": 451,
+      "precision": 0.056485355648535567,
+      "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+      "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+      "checkpoint_sha256": "02d979b0975aafe43e641b2accfc9ac350791d026ea6549d41cbcf8d46662530",
+      "source_commit": "49aee15cfaa05e7b6e46ad013fc16b6fdbb36ac5",
+      "test_scored": false
+    }
+  ],
+  "analysis_plan": {
+    "recorded_at_utc": "2026-12-14T11:08:56.017729+00:00",
+    "reference_run_id": "resnet18-head_only-s42-20261214T104224Z",
+    "reference_source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+    "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+    "common_config": {
+      "augmentation": "light_v1",
+      "batch_size": 32,
+      "epochs": 5,
+      "frozen_batchnorm": "eval",
+      "image_size": 224,
+      "learning_rate": 0.0001,
+      "num_workers": 0,
+      "optimizer": "Adam",
+      "pretrained": true,
+      "pretrained_weights": "IMAGENET1K_V1",
+      "protocol_version": "1.0",
+      "seed": 42,
+      "selection_metric": "validation_average_precision",
+      "selection_tie_break": "earliest_epoch",
+      "target_sensitivity": 0.9,
+      "variant": "head_only"
+    },
+    "primary_comparison": "validation_average_precision at each run AP-selected checkpoint",
+    "secondary_comparison": [
+      "paired validation ROC-AUC from same selected epoch",
+      "validation sensitivity and specificity at the prerecord target-sensitivity rule"
+    ],
+    "tie_rule": "earliest exact AP tie within each run; report cross-model ties as ties",
+    "test_scoring": false,
+    "scope": "Single-seed common-recipe comparison; not per-architecture hyperparameter optima or architecture-only causal isolation.",
+    "confounds": [
+      "Native classifier differences remain: EfficientNet retains native classifier Dropout.",
+      "Same seed and augmentation policy do not guarantee identical per-image augmentation draws because model-specific RNG consumption differs.",
+      "Runs may overlap on the CPU; elapsed times are not architecture speed benchmarks."
+    ],
+    "limits": [
+      "Validation has 1266 images, 29 positive annotations and 85 patient identifiers.",
+      "The same validation data selects checkpoints and thresholds; measurements are selection-conditioned.",
+      "No cross-seed stability, uncertainty or significance is claimed.",
+      "The nominal test split was historically inspected; this task creates no new test score."
+    ]
+  },
+  "checks": {
+    "full_config_equal_except_architecture": true,
+    "full_dataset_equal": true,
+    "full_recorded_environment_equal": true,
+    "shared_source_equal": true,
+    "checkpoint_hashes_verified_privately": true,
+    "independent_validation_reloads_match": true,
+    "all_test_artifacts_absent": true
+  }
+}

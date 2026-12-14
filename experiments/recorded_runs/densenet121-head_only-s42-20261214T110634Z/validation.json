@@ -1,0 +1,13 @@
+{
+  "average_precision": 0.0725845987645043,
+  "checkpoint_sha256": "1c5651a43a834e413b2d818650650402f720074ae9e72108cff24966885ffc77",
+  "decision_threshold": 0.5197173357009888,
+  "roc_auc": 0.6691383491762608,
+  "rule": "minimise_fpr_at_target_sensitivity_then_highest_threshold",
+  "run_id": "densenet121-head_only-s42-20261214T110634Z",
+  "selected_epoch": 5,
+  "sensitivity": 0.9310344827586207,
+  "source_split": "validation",
+  "specificity": 0.29102667744543254,
+  "target_sensitivity": 0.9
+}

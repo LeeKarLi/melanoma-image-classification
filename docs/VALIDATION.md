@@ -27,3 +27,7 @@ The generated-fixture helper is in `tests/fixtures.py`. Historical observations 
 ## Supplied-data checks and subsequent run
 
 The [data audit](DATA_AUDIT.md) documents the actual local inputs. A new [recorded ResNet18 baseline](../experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) completed five epochs and was independently reloaded for matching validation metrics. These records are separate from the synthetic software checks above. Test scoring was not invoked.
+
+## Completed three-model comparison
+
+All three runs completed five epochs, matched the same full data/config/environment records (architecture excepted), passed checkpoint pairing/hash checks and reproduced validation ranking metrics on a separate reload. Validation thresholds were rechecked as well, including a fresh ResNet18 reference check. No new test scoring was invoked. See the [comparison](../experiments/VALIDATION_COMPARISON.md).

@@ -1,0 +1,10 @@
+{
+  "true_positives": 27,
+  "false_negatives": 2,
+  "true_negatives": 360,
+  "false_positives": 877,
+  "validation_positives": 29,
+  "validation_negatives": 1237,
+  "precision": 0.029867256637168143,
+  "derivation": "Integer counts recovered from full-precision stored sensitivity/specificity and exact validation class totals; no test predictions."
+}

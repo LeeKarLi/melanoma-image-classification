@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha256": "1c5651a43a834e413b2d818650650402f720074ae9e72108cff24966885ffc77",
+  "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+  "protocol_version": "1.0",
+  "run_id": "densenet121-head_only-s42-20261214T110634Z",
+  "selected_epoch": 5,
+  "validation_average_precision": 0.0725845987645043,
+  "validation_roc_auc": 0.6691383491762608
+}

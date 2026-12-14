@@ -1,0 +1,42 @@
+{
+  "checkpoint_sha256": "979f980035019d0dc72de51947692aa2a5d232b11164603002b165b3a9910876",
+  "dataset_fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+  "metrics": {
+    "average_precision": 0.13024702269887667,
+    "roc_auc": 0.758899450840465
+  },
+  "ranking_metrics_match": true,
+  "recheck_environment": {
+    "cudnn": null,
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "device_name": "arm",
+    "machine": "arm64",
+    "packages": {
+      "Pillow": "13.0.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python": "3.14.2",
+    "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+    "system": "Darwin",
+    "torch_cuda_build": null,
+    "torch_threads": 4
+  },
+  "run_id": "resnet18-head_only-s42-20261214T104224Z",
+  "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+  "test_scored": false,
+  "threshold": {
+    "decision_threshold": 0.44746220111846924,
+    "rule": "minimise_fpr_at_target_sensitivity_then_highest_threshold",
+    "sensitivity": 0.9310344827586207,
+    "source_split": "validation",
+    "specificity": 0.35974130962004847,
+    "target_sensitivity": 0.9
+  },
+  "threshold_record_matches": true
+}

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "architecture": "efficientnet_b0",
+    "augmentation": "light_v1",
+    "batch_size": 32,
+    "epochs": 5,
+    "frozen_batchnorm": "eval",
+    "image_size": 224,
+    "learning_rate": 0.0001,
+    "num_workers": 0,
+    "optimizer": "Adam",
+    "pretrained": true,
+    "pretrained_weights": "IMAGENET1K_V1",
+    "protocol_version": "1.0",
+    "seed": 42,
+    "selection_metric": "validation_average_precision",
+    "selection_tie_break": "earliest_epoch",
+    "target_sensitivity": 0.9,
+    "variant": "head_only"
+  },
+  "dataset": {
+    "checks": {
+      "all_images_present_and_readable": true,
+      "binary_labels": true,
+      "both_classes": true,
+      "exact_image_content_separation": true,
+      "image_separation": true,
+      "patient_separation": true
+    },
+    "fingerprint": "8afe66ee6983c1b7c522a1e34d0e41e2960cc65db6a4e9839d6291f0ebfe4e5b",
+    "referenced_images_sha256": "061e60e4c28b744784d65746a8d03d6b1534a462442a1bbd1ba5cf26a089c86e",
+    "split_sha256": {
+      "test": "fa630f087cec9dd9e73ab225c062fec8111326c7565ee1e23d350d129162caf1",
+      "train": "8fbbbbd7e1fe8a3dbdf0bd0bae49d8ae6b24d7b69d25cabb454ead43ed002918",
+      "validation": "641983f964481e1d6f0d1deb20eaeb845787152c9763e8b9366d430360ff0c25"
+    },
+    "summary": [
+      {
+        "images": 5598,
+        "negative": 5499,
+        "patients": 337,
+        "positive": 99,
+        "positive_rate": 0.017684887459807074,
+        "split": "train"
+      },
+      {
+        "images": 1266,
+        "negative": 1237,
+        "patients": 85,
+        "positive": 29,
+        "positive_rate": 0.022906793048973143,
+        "split": "validation"
+      },
+      {
+        "images": 1988,
+        "negative": 1957,
+        "patients": 106,
+        "positive": 31,
+        "positive_rate": 0.015593561368209255,
+        "split": "test"
+      }
+    ]
+  },
+  "environment": {
+    "cudnn": null,
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "device_name": "arm",
+    "machine": "arm64",
+    "packages": {
+      "Pillow": "13.0.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python": "3.14.2",
+    "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+    "system": "Darwin",
+    "torch_cuda_build": null,
+    "torch_threads": 4
+  },
+  "protocol_version": "1.0",
+  "run_id": "efficientnet_b0-head_only-s42-20261214T110645Z",
+  "status": "training_complete"
+}

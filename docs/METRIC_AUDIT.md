@@ -72,3 +72,7 @@ New configuration, checkpoint and metric records belong to **new runs**. They mu
 ## Subsequent local baseline
 
 A new [validation-only ResNet18 run](../experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) is recorded on the supplied course data. It uses the shared protocol and its own run identity; it does not resolve the provenance of the historical results above. No new test scoring was performed.
+
+## New common-recipe comparison
+
+The [three-model validation comparison](../experiments/VALIDATION_COMPARISON.md) now records completed seed-42 head-only runs with one coherent selection policy and run-bound artifacts. It is separate from the historical snapshots audited above and does not retroactively establish their provenance. No new test score is created.

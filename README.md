@@ -2,7 +2,17 @@
 
 An academic group project exploring transfer learning for melanoma image classification. My contribution covers image preparation, patient/image split validation, class-imbalance investigation and experiments with ResNet18, DenseNet121 and EfficientNet-B0.
 
-**Project status:** supplied images and splits have passed local integrity checks. One new [ResNet18 validation baseline](experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) has been recorded and checked on checkpoint reload. Historical results remain unreconciled; no final model winner or new test performance is claimed.
+**Project status:** three recorded, validation-only baselines now compare ResNet18, DenseNet121 and EfficientNet-B0 under one shared head-only recipe. Complete histories and checkpoint reload checks support the [comparison](experiments/VALIDATION_COMPARISON.md). Historical notebook results remain unreconciled; no new test performance is claimed.
+
+## Recorded validation comparison
+
+| Model | AP-selected epoch | Validation AP | Paired ROC-AUC |
+| --- | ---: | ---: | ---: |
+| ResNet18 | 5 | 0.130247 | 0.758899 |
+| EfficientNet-B0 | 5 | 0.126375 | 0.833914 |
+| DenseNet121 | 5 | 0.072585 | 0.669138 |
+
+ResNet18 recorded the highest AP in this single-seed common-recipe comparison. The same validation split selects checkpoints and thresholds; see the [full operating-point table, records and limitations](experiments/VALIDATION_COMPARISON.md).
 
 ## Start here
 

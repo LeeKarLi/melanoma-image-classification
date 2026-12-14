@@ -1,5 +1,7 @@
 # Experiment evidence
 
-`historical_observations.csv` transcribes aggregate saved outputs from the original notebooks. Every row identifies its source commit/cell and evidence status. Printed precision is retained; missing values stay empty. It is an audit ledger, not a verified leaderboard.
+[VALIDATION_COMPARISON.md](VALIDATION_COMPARISON.md) compares the three recorded seed-42, head-only baselines. [recorded_runs.csv](recorded_runs.csv) indexes their full-precision selected-checkpoint values; each linked run includes configuration, history, selection, validation and execution-provenance records. No new test score is reported.
 
-One new [validation-only ResNet18 run](recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) is recorded on supplied course data; [recorded_runs.csv](recorded_runs.csv) is its aggregate index. No new test score or architecture ranking is claimed. New execution artifacts are written to the ignored `runs/<run_id>/` directory. Publish reviewed aggregate findings only after recording source, input fingerprint, environment, code revision, selection policy and checkpoint identity. Do not publish patient-level prediction files.
+`historical_observations.csv` remains a separate transcription of saved legacy outputs. It is not a verified leaderboard and must not be mixed into the new comparison. Missing historical values remain empty.
+
+Raw images, label rows, patient predictions and model weights remain local. New execution artifacts are written to ignored private run directories; only reviewed aggregate records and derived figures are published.

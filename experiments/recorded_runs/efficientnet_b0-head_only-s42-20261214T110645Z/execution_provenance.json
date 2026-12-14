@@ -1,0 +1,34 @@
+{
+  "archive_hashes": [
+    {
+      "archive": "sample_images-20261214T103326Z-1-001.zip",
+      "bytes": 559574474,
+      "extracted_files": 8904,
+      "sha256": "59150855897afef367d14e87d938d6f706812f2444bf937a1d04db9a07fa4e3d"
+    },
+    {
+      "archive": "splits(FINAL)-20261214T103332Z-1-001.zip",
+      "bytes": 78487,
+      "extracted_files": 3,
+      "sha256": "089a663d473ae7d063d357fe1ee7f2fe52f2eaa25af5fa763086907cb19047d5"
+    }
+  ],
+  "execution_note": "Runs may overlap on the same CPU; wall-clock duration is not an architecture benchmark.",
+  "initialization_weights_file": "efficientnet_b0_rwightman-7f5810bc.pth",
+  "initialization_weights_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+  "monitoring": "A non-transforming loader proxy records batch progress; public fit/evaluation math and RNG are unchanged.",
+  "reference_resnet18_run_id": "resnet18-head_only-s42-20261214T104224Z",
+  "source_commit": "49aee15cfaa05e7b6e46ad013fc16b6fdbb36ac5",
+  "source_notes": {
+    "additional_evidence": "User-supplied screenshot shows post-split validation code and matching aggregate counts, zero patient/image intersections and zero duplicate image names; generation algorithm and seed not visible.",
+    "publication_and_redistribution_terms": "Not established from the provided archives.",
+    "random_seed": 42,
+    "remaining_cohort_provenance": "Upstream sample_df selection/filtering code is not provided.",
+    "seed_evidence": "Both train_test_split calls explicitly set random_state=42; independently checked on reconstructed supplied cohort.",
+    "source": "Lecturer-distributed course copy after an unsuccessful original download attempt; exact dataset identity/source URL remains unconfirmed.",
+    "split_preparation": "Supplied code groups by patient_id, stratifies patient-level max(target), then reserves 20% test and 20% of the remainder for validation. Reconstruction matched all supplied patient and image memberships.",
+    "verification_scope": "Inspect current files; do not infer a seed, original source identity or historical model performance."
+  },
+  "source_sha256": "295857b20a9775cc13fb33f4f006b1660539f053525089a9bb79f591fbdc5a46",
+  "verification": "Independent checkpoint reload matched validation AP, ROC-AUC and threshold; no test scoring invoked."
+}

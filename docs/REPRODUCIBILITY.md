@@ -1,6 +1,6 @@
 # Reproducibility
 
-This repository separates the original academic experiments from a new, shared experiment workflow. The workflow improves configuration, data checks and record keeping. A new local [ResNet18 validation baseline](../experiments/recorded_runs/resnet18-head_only-s42-20261214T104224Z/README.md) is now recorded on the supplied course data. It does not reproduce the historical runs or establish independent test performance.
+This repository separates the original academic experiments from a new, shared experiment workflow. The workflow improves configuration, data checks and record keeping. Three local [validation baselines](../experiments/VALIDATION_COMPARISON.md) are now recorded on the supplied course data using the shared recipe. It does not reproduce the historical runs or establish independent test performance.
 
 **External inputs:** matching images and three private split CSVs are required but not distributed here. A supplied local copy has passed preflight. The patient-level split procedure and seed 42 are documented in [split provenance](SPLIT_PROVENANCE.md); upstream dataset source/version, usage terms and cohort selection remain unresolved. Reconciling an old claim additionally requires the original logs, available checkpoints/evaluation files and original environment records.
 
