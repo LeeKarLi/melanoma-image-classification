@@ -5,7 +5,7 @@ from pathlib import Path
 import nbformat
 
 root = Path(__file__).resolve().parents[1]
-paths = sorted(root.glob('*.ipynb')) + sorted((root / 'notebooks/legacy').glob('*.ipynb'))
+paths = sorted(root.glob('*.ipynb')) + sorted((root / 'notebooks').rglob('*.ipynb'))
 for path in paths:
     notebook = nbformat.read(path, as_version=4)
     nbformat.validate(notebook)

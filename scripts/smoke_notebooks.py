@@ -1,4 +1,4 @@
-"""Execute real notebook code on generated fixtures; never save outputs/results."""
+"""Check optional training notebooks using generated fixtures and validation only."""
 import contextlib
 import io
 import json
@@ -18,8 +18,8 @@ from melanoma.training import ExperimentConfig
 os.chdir(root)
 torch.set_num_threads(2)
 results=[]
-for name in ['ResNet18.ipynb', 'DenseNet121.ipynb', 'EfficientNet-B0.ipynb']:
-    notebook=nbformat.read(root / name, as_version=4)
+for name in ['ResNet18-run.ipynb', 'DenseNet121-run.ipynb', 'EfficientNet-B0-run.ipynb']:
+    notebook=nbformat.read(root / 'notebooks/appendix' / name, as_version=4)
     with tempfile.TemporaryDirectory(prefix='synthetic-notebook-check-') as directory:
         config_path,_=make_data(directory)
         namespace={'__name__':'__notebook_smoke__'}
@@ -32,14 +32,14 @@ for name in ['ResNet18.ipynb', 'DenseNet121.ipynb', 'EfficientNet-B0.ipynb']:
             namespace['EXPERIMENT']=ExperimentConfig(architecture,epochs=1,batch_size=2,pretrained=False)
             namespace['RUN_ID']='synthetic-notebook-'+architecture
             for code in code_cells[2:]:
-                # Explicitly exercise the optional held-out path on fixtures too.
-                exec(compile(code.replace('EVALUATE_TEST = False','EVALUATE_TEST = True'),name,'exec'),namespace)
-            assert (namespace['run'].path / 'test.json').is_file()
+                exec(compile(code,name,'exec'),namespace)
+            assert (namespace['run'].path / 'validation.json').is_file()
+            assert not (namespace['run'].path / 'test.json').exists()
             import matplotlib.pyplot as plt
             plt.close('all')
         results.append({'notebook':name,'code_cells_executed_in_order':len(code_cells),
                         'generated_fixtures_only':True,'pretrained_weights_downloaded':False,
-                        'epoch_count_for_software_check':1,'optional_test_path_checked':True,
+                        'epoch_count_for_software_check':1,'test_scoring_invoked':False,
                         'outputs_saved_to_notebook':False,'real_data_result':False})
         print('PASS',name,flush=True)
 print(json.dumps(results, indent=2))

@@ -6,14 +6,21 @@ This repository separates the original academic experiments from a new, shared e
 
 ## What is available
 
-- The three top-level notebooks use the same sequence: setup, configuration, preflight, data preparation, training, checkpoint selection, optional test evaluation and limitations.
+- The three top-level notebooks are read-only guides. They load public saved results and explain the question, method, findings and limitations without training, private data or local configuration.
+- Three optional execution notebooks in [`notebooks/appendix/`](../notebooks/appendix/) run the later shared protocol: [ResNet18](../notebooks/appendix/ResNet18-run.ipynb), [DenseNet121](../notebooks/appendix/DenseNet121-run.ipynb) and [EfficientNet-B0](../notebooks/appendix/EfficientNet-B0-run.ipynb). They fit on training data and select/evaluate on validation data; they do not score the test dataset.
 - `melanoma/data.py`, `melanoma/training.py` and `melanoma/tracking.py` provide shared implementation.
 - [`notebooks/legacy/`](../notebooks/legacy/) preserves the previously sanitised notebooks without further changes. These retain the original code and historical narrative; their cleared outputs are not a recovered experiment archive.
 - Data, original trained checkpoints and original environment records are not included.
 
 The original notebooks relied on Google Drive, external split CSVs and different image-directory layouts. ResNet18 did not extract its images. DenseNet121 retained its selected model only in memory. EfficientNet-B0 saved a checkpoint to Drive, but the checkpoint and matching run records are absent from this repository. Historical metric summaries remain unverified.
 
-## Inputs to supply
+## Read the saved results
+
+Start with a top-level reading guide: [ResNet18](../ResNet18.ipynb), [DenseNet121](../DenseNet121.ipynb) or [EfficientNet-B0](../EfficientNet-B0.ipynb). GitHub can display the notebook text, while an appropriate Jupyter environment with pandas and IPython can execute the small result-reading cells. Those cells use only public recorded JSON/CSV files. They do not import the model package, mount Drive, read private inputs or create a new experiment.
+
+There are nine notebooks in total: three reading guides, three preserved legacy notebooks and three advanced rerun notebooks. The [technical appendix](APPENDIX.md) indexes all three routes.
+
+## Inputs for an optional rerun
 
 See the [data contract](../data/README.md) for schema and validation details.
 
@@ -26,7 +33,7 @@ All three split files must contain `image_name`, `patient_id` and `target`. The 
 
 The repository does not yet identify a downloadable upstream dataset. It now supplies a read-only reconstruction of the provided patient-level split procedure. Supplying data with a similar name does not establish that it matches the historical experiments.
 
-## Set up a local environment
+## Set up an optional rerun environment
 
 Run these commands from the repository root:
 
@@ -62,11 +69,11 @@ jupyter lab
 
 Preflight checks the supplied data contract, fully decodes referenced images as RGB and rejects exact byte duplicates across splits. The test suite checks implementation behaviour. `validate_notebooks.py` checks notebook schema, Python syntax and cleared outputs without executing cells. These checks do not reproduce the original study or validate a model on medical data.
 
-Open a top-level notebook using the same Python environment as its kernel. Run it from a fresh kernel, in order, with the repository root as the working directory. Select the architecture-specific notebook rather than executing a legacy notebook by mistake.
+Open the relevant `notebooks/appendix/<Model>-run.ipynb` using the same Python environment as its kernel. Run it from a fresh kernel, in order, with the repository root as the working directory. The top-level notebooks read saved results; they are not training entry points. The advanced notebooks stop after selected-checkpoint validation and interpretation.
 
 ### Google Colab
 
-Clone or upload this repository into the Colab runtime, change the working directory to the checkout, and install its requirements. Mount your own Drive only if your inputs are stored there. Create `configs/local.json` with the corresponding paths, then run the same preflight and notebook sequence. The new shared workflow does not automatically mount Drive or search personal folders.
+Clone or upload this repository into the Colab runtime, change the working directory to the checkout, and install its requirements. Mount your own Drive only if your inputs are stored there. For a new run, create `configs/local.json` with the corresponding paths, then run the same preflight and advanced appendix notebook sequence. The new shared workflow does not automatically mount Drive or search personal folders.
 
 ### Compute and pretrained weights
 
@@ -80,7 +87,7 @@ GPU acceleration can shorten training, but no minimum GPU memory or runtime has 
 
 ## Shared protocol for new runs
 
-The new notebooks use a common starting configuration:
+The optional advanced rerun notebooks use a common starting configuration:
 
 | Setting | Default |
 | --- | --- |
@@ -95,7 +102,7 @@ The new notebooks use a common starting configuration:
 | Trainable scope | `head_only`; `last_block` is an explicit alternative |
 | Checkpoint selection | Highest validation average precision; earliest epoch retained on an exact tie |
 | Validation threshold objective | Sensitivity of at least `0.90`, then minimum false-positive rate; highest threshold breaks a tie |
-| Held-out test evaluation | `EVALUATE_TEST = False`; explicit opt-in |
+| Held-out test prediction scoring | Not invoked by the reading guides or advanced rerun notebooks |
 
 Trainable scopes are explicit and architecture-specific:
 
@@ -113,7 +120,7 @@ Average precision means `sklearn.metrics.average_precision_score`. It is reporte
 
 After AP-based checkpoint selection, choose a threshold on validation data only: reach the configured sensitivity target (`0.90` by default), minimise the false-positive rate, and choose the highest threshold if candidates tie. Record `target_sensitivity` with the run configuration. This follows the original EfficientNet experimental rule; it is not a clinically validated decision policy and does not guarantee the same sensitivity on test data.
 
-Keep the test set out of architecture, epoch and threshold selection. The notebooks default to `EVALUATE_TEST = False`; enable evaluation only after freezing the final configuration and evaluation plan. A model ranking requires comparable, completed runs; code preparation alone establishes no winner.
+Keep the test set out of architecture, epoch and threshold selection. No notebook in the current reading/rerun routes invokes test prediction scoring. All three private split CSVs are still required for input-integrity checks. The package retains a separate `evaluate_test` API, but it is not part of these notebook workflows or the three recorded validation baselines. The nominal test split was evaluated historically; it is not a newly untouched holdout.
 
 ## Run records
 
@@ -126,11 +133,11 @@ Each run writes to a unique directory under `run_root`, conventionally `runs/<ru
 | `best.pt` | Selected model checkpoint. |
 | `selection.json` | Selected epoch and selection record. |
 | `validation.json` | Aggregate evaluation of the selected checkpoint on validation data. |
-| `test.json` | Aggregate held-out evaluation and its execution environment, written only when test evaluation is enabled. |
+| `test.json` | Separate test-API artifact; not created by the current reading guides, advanced rerun notebooks or recorded real-data baselines. |
 
 Keep each checkpoint with its matching configuration and history. Preflight fingerprints the exact split CSV bytes and all referenced image bytes. Input files and in-memory split tables are revalidated before fitting or loading a selected model; each image's bytes are checked again when loaded. Dataset objects copy their input tables and lookup records.
 
-Checkpoint selection records a SHA-256 digest. Reloading checks the run identity, data fingerprint, selected epoch, paired metrics and shared package source hash. Use the recorded source revision when reopening a run. Before test scoring, the threshold is recomputed from the selected checkpoint's validation predictions and checked against its stored record. Test evaluation writes one report and rejects an existing `test.json`.
+Checkpoint selection records a SHA-256 digest. Reloading checks the run identity, data fingerprint, selected epoch, paired metrics and shared package source hash. Use the recorded source revision when reopening a run. The separate test API, if called outside these notebook routes, recomputes the threshold from the selected checkpoint's validation predictions and checks its stored record. That API writes one report and rejects an existing `test.json`.
 
 Run records are aggregate experiment evidence; they do not require publishing patient-level predictions or dataset images. Keep private inputs, local configuration and generated runs outside public version control.
 
@@ -152,10 +159,11 @@ The original ResNet18 notebook did not save a disk checkpoint. DenseNet121 selec
 
 ## Software validation
 
-See [VALIDATION.md](VALIDATION.md) for checks and their limits. To execute the three notebook code paths using generated fixtures only, without downloading pretrained weights or retaining notebook outputs:
+See [VALIDATION.md](VALIDATION.md) for checks and their limits. To check the reading guides on a minimal public-only copy, and exercise the three optional advanced notebooks using generated fixtures without pretrained-weight downloads or saved outputs:
 
 ```bash
+python scripts/check_reading_guides.py
 python scripts/smoke_notebooks.py
 ```
 
-This check uses one epoch and non-pretrained models to exercise the implementation. It produces no melanoma performance claim.
+The guide check excludes private data, configuration and the model package. The advanced-notebook smoke check uses generated images and labels, one epoch and non-pretrained models, with validation-only evaluation and no test scoring. Neither check produces a melanoma performance claim.
